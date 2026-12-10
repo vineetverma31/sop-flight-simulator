@@ -1,3 +1,4 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 filterwarnings = ["ignore::FutureWarning", "ignore::DeprecationWarning"]
+markers = ["slow: builds forecasts, about 30 s"]

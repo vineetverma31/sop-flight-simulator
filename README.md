@@ -24,6 +24,26 @@ The company name, product labels, prices, costs and plant hours are assumptions 
 
 ---
 
+## Try it on your own data
+
+Choose **Your own data (upload a CSV)** in the lobby. Any demand history works: one row per order, day, week or
+month with a date, a product column (family, category or SKU), optionally a location column, and a quantity.
+Accounting negatives such as `(100)` count as returns.
+
+1. The app guesses which column is which; you can change it.
+2. It keeps the 6 largest products and 4 largest locations (it reports what share of volume that covers) and
+   aggregates to monthly demand. A partial last month is dropped.
+3. **Forecast check:** for each product family it back-tests the methods month by month, picks the best one using
+   only the 12 months *before* the test period, and reports error on the test period against "same month last year"
+   and "last month". You can view any product · location with its one-month-ahead forecasts, 80% range and the
+   forecast for the next 3 months.
+4. Play the game on that data. Enter prices and costs if you know them; plant hours are sized on the 12 months before the game.
+
+At least 33 months of history are needed: 18 to learn from, 12 to measure error, 3 or more to play. Building takes
+about 20–90 seconds. A sample file (weekly, 5 product lines × 3 regions, 2020–2024) can be downloaded in the app.
+On that sample the check picks "same month last year" for every family, because it was the best method before the
+test period; the engine does not pretend to beat a baseline that wins.
+
 ## Results
 
 ### The engine's forecast (2016, one month ahead, history only)
@@ -133,6 +153,7 @@ sopsim/
   override_ai.py   override check: features, reference table, model comparison
   meeting_pack.py  one-page summary with number validation
   build.py         rebuild data/ from the raw CSV
+  upload.py        bring your own CSV: column guessing, monthly cells, method choice, next-3-month forecast
 app/streamlit_app.py   the game: lobby, demand review, supply review, month result, debrief
 config/master.yml      company assumptions (prices, costs, plant, policies)
 tests/                 simulator invariants: units balance, capacity, repeatability, no peeking, zero-impact baseline

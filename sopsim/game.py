@@ -38,7 +38,10 @@ class World:
         t, self.growth = sales_targets(cells, self.cfg)
         self.target = t.pivot(index="month", columns="cell", values="target")
         fams = self.cfg["families"]
-        need = (self.demand.loc["2015"] * pd.Series({c: fams[self.fam_of[c]]["hours_per_k"] for c in self.cell_ids})).sum(axis=1)
+        # plant hours are sized on the 12 months before the game starts
+        gs = pd.Timestamp(self.cfg["game_start"])
+        prev = self.demand.loc[gs - pd.DateOffset(months=12): gs - pd.DateOffset(months=1)]
+        need = (prev * pd.Series({c: fams[self.fam_of[c]]["hours_per_k"] for c in self.cell_ids})).sum(axis=1)
         self.base_hours = float(need.mean() * self.cfg["plant"]["capacity_vs_need"])
 
     @classmethod

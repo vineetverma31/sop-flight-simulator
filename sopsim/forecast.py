@@ -43,6 +43,21 @@ def rolling(cells: pd.DataFrame, first_cutoff="2013-12-01", last_cutoff="2016-11
     return reconcile(cv)
 
 
+def select_per_family(cv: pd.DataFrame, before, candidates=("ensemble", "ets", "theta", "seasonal_naive", "naive")):
+    """Pick each family's method by its error on months before `before` only, then reconcile again.
+    Returns the new forecasts and the choice per family."""
+    cv = cv.copy()
+    cv["family"] = cv.unique_id.str.split("/").str[0]
+    hist = cv[(cv.ds < pd.Timestamp(before)) & ~cv.unique_id.str.endswith("/ALL")]
+    choice = {}
+    for fam, g in hist.groupby("family"):
+        errs = {m: wape(g.y, g[m]) for m in candidates}
+        choice[fam] = min(errs, key=errs.get)
+    cv["ensemble_original"] = cv["ensemble"]
+    cv["ensemble"] = [r[choice.get(r.family, "ensemble")] for _, r in cv.iterrows()]
+    return reconcile(cv), choice
+
+
 def reconcile(cv: pd.DataFrame) -> pd.DataFrame:
     """Structural WLS reconciliation within each family, per cutoff and month."""
     cv = cv.copy()
@@ -97,9 +112,10 @@ def wape(actual, forecast) -> float:
 def scorecard(fc: pd.DataFrame, start="2016-01-01", horizon: int = 1) -> pd.DataFrame:
     """WAPE per family and model over the game year at the planning horizon."""
     f = fc[(fc.ds >= start) & (fc.horizon == horizon) & ~fc.unique_id.str.endswith("/ALL")]
+    cols = MODELS + ["ensemble", "stat"] + (["ensemble_original"] if "ensemble_original" in f else [])
     rows = []
     for fam, g in f.groupby("family"):
-        rows.append({"family": fam, **{m: round(wape(g.y, g[m]), 3) for m in MODELS + ["ensemble", "stat"]}})
+        rows.append({"family": fam, **{m: round(wape(g.y, g[m]), 3) for m in cols}})
     rows.append({"family": "all cells (per-family WAPE averaged)",
-                 **{m: round(float(np.mean([r[m] for r in rows])), 3) for m in MODELS + ["ensemble", "stat"]}})
+                 **{m: round(float(np.mean([r[m] for r in rows])), 3) for m in cols}})
     return pd.DataFrame(rows)

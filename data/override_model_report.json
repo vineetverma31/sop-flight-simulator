@@ -1,0 +1,91 @@
+{
+ "n_fit": 9491,
+ "n_test": 3985,
+ "help_rate_fit": 0.522,
+ "help_rate_test": 0.41,
+ "auc_test_2016": {
+  "rule: distrust upward overrides that chase the target": 0.618,
+  "logistic regression": 0.57,
+  "gradient boosting": 0.619,
+  "reference table: direction x size": 0.607
+ },
+ "auc_validation_2015": {
+  "rule: distrust upward overrides that chase the target": 0.574,
+  "logistic regression": 0.576,
+  "gradient boosting": 0.51,
+  "reference table: direction x size": 0.629
+ },
+ "verdicts_2016": {
+  "likely hurts": {
+   "n": 2176,
+   "helped": 0.352
+  },
+  "uncertain": {
+   "n": 1551,
+   "helped": 0.398
+  },
+  "likely helps": {
+   "n": 258,
+   "helped": 0.961
+  }
+ },
+ "table": {
+  "prior": 0.521968180381414,
+  "rate": {
+   "chase|large": 0.5008,
+   "chase|medium": 0.4335,
+   "chase|small": 0.521,
+   "down|large": 0.7344,
+   "down|medium": 0.9422,
+   "down|small": 0.5157,
+   "up|large": 0.8161,
+   "up|medium": 0.9221,
+   "up|small": 0.4351
+  },
+  "n": {
+   "chase|large": 526,
+   "chase|medium": 3063,
+   "chase|small": 2259,
+   "down|large": 16,
+   "down|medium": 595,
+   "down|small": 1825,
+   "up|large": 32,
+   "up|medium": 231,
+   "up|small": 944
+  }
+ },
+ "class_rates_2016": {
+  "chase|large": {
+   "mean": 0.118,
+   "count": 442
+  },
+  "chase|medium": {
+   "mean": 0.358,
+   "count": 1967
+  },
+  "chase|small": {
+   "mean": 0.416,
+   "count": 669
+  },
+  "down|large": {
+   "mean": 1.0,
+   "count": 1
+  },
+  "down|medium": {
+   "mean": 0.965,
+   "count": 229
+  },
+  "down|small": {
+   "mean": 0.655,
+   "count": 440
+  },
+  "up|medium": {
+   "mean": 0.929,
+   "count": 28
+  },
+  "up|small": {
+   "mean": 0.301,
+   "count": 209
+  }
+ }
+}

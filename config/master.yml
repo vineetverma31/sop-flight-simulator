@@ -1,0 +1,28 @@
+# Company settings for the game. Demand is real; everything in this file is an assumption you can edit.
+# The source data encodes categories and warehouses, so the family descriptions below are invented labels.
+company: Northstar Components (fictional)
+currency: USD
+families:   # price and cost per 1,000 units; hours = plant hours per 1,000 units
+  Category_019: {label: "Fasteners",         price: 60,   cost: 39,   hours_per_k: 0.010, shelf_life: null}
+  Category_006: {label: "Seals and gaskets", price: 250,  cost: 165,  hours_per_k: 0.10,  shelf_life: null}
+  Category_005: {label: "Adhesives",         price: 400,  cost: 270,  hours_per_k: 0.20,  shelf_life: 6}
+  Category_007: {label: "Bearings",          price: 500,  cost: 320,  hours_per_k: 0.30,  shelf_life: null}
+  Category_028: {label: "Lubricants",        price: 900,  cost: 610,  hours_per_k: 0.80,  shelf_life: 4}
+  Category_021: {label: "Precision tools",   price: 9000, cost: 5600, hours_per_k: 9.0,   shelf_life: null}
+warehouses:
+  Whse_J: "Warehouse J"
+  Whse_S: "Warehouse S"
+  Whse_C: "Warehouse C"
+  Whse_A: "Warehouse A"
+plant:
+  capacity_vs_need: 0.90        # monthly hours = 90% of average 2015 need: tight in Aug and Dec
+  low_months: {8: 0.85, 12: 0.90}   # August maintenance, December holidays
+  overtime_extra: 0.15          # overtime adds 15% hours ...
+  overtime_premium: 0.25        # ... at 25% extra cost on the units it makes
+lead_time_months: 0              # made and shipped in the same monthly bucket
+holding_rate_year: 0.30
+service_z: 1.65                 # about 95% cycle service
+start_cover_months: 0.8
+target_growth: [0.06, 0.14]     # sales targets = last year x (1 + random in this range), per family
+game_start: "2016-01-01"
+game_months: 12
